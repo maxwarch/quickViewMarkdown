@@ -15,6 +15,9 @@
 		A20000010000000000000001 /* PreviewViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20000010000000000000001 /* PreviewViewController.swift */; };
 		A20000020000000000000001 /* HTMLTemplate.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000030000000000000001 /* HTMLTemplate.swift */; };
 		A20000030000000000000001 /* SharedWebResources in Resources */ = {isa = PBXBuildFile; fileRef = B10000040000000000000001 /* SharedWebResources */; };
+		A30000010000000000000001 /* ShareViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = B30000010000000000000001 /* ShareViewController.swift */; };
+		A30000020000000000000001 /* HTMLTemplate.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000030000000000000001 /* HTMLTemplate.swift */; };
+		A30000030000000000000001 /* QuickViewMarkdownShare.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = B30000040000000000000001 /* QuickViewMarkdownShare.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -24,6 +27,13 @@
 			proxyType = 1;
 			remoteGlobalIDString = E20000010000000000000001;
 			remoteInfo = QuickViewMarkdownExtension;
+		};
+		C10000020000000000000001 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = D00000010000000000000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = E30000010000000000000001;
+			remoteInfo = QuickViewMarkdownShare;
 		};
 /* End PBXContainerItemProxy section */
 
@@ -35,6 +45,7 @@
 			dstSubfolderSpec = 13;
 			files = (
 				A10000050000000000000001 /* QuickViewMarkdownExtension.appex in Embed Foundation Extensions */,
+				A30000030000000000000001 /* QuickViewMarkdownShare.appex in Embed Foundation Extensions */,
 			);
 			name = "Embed Foundation Extensions";
 			runOnlyForDeploymentPostprocessing = 0;
@@ -53,6 +64,10 @@
 		B20000010000000000000001 /* PreviewViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PreviewViewController.swift; sourceTree = "<group>"; };
 		B20000020000000000000001 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		B20000030000000000000001 /* QuickViewMarkdownExtension.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = QuickViewMarkdownExtension.entitlements; sourceTree = "<group>"; };
+		B30000010000000000000001 /* ShareViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShareViewController.swift; sourceTree = "<group>"; };
+		B30000020000000000000001 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		B30000030000000000000001 /* QuickViewMarkdownShare.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = QuickViewMarkdownShare.entitlements; sourceTree = "<group>"; };
+		B30000040000000000000001 /* QuickViewMarkdownShare.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = QuickViewMarkdownShare.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -70,6 +85,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		F30000010000000000000001 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -78,6 +100,7 @@
 			children = (
 				G10000010000000000000001 /* App */,
 				G20000010000000000000001 /* Extension */,
+				G50000010000000000000001 /* ShareExtension */,
 				G30000010000000000000001 /* Shared */,
 				B10000040000000000000001 /* SharedWebResources */,
 				G40000010000000000000001 /* Products */,
@@ -105,6 +128,16 @@
 			path = Extension;
 			sourceTree = "<group>";
 		};
+		G50000010000000000000001 /* ShareExtension */ = {
+			isa = PBXGroup;
+			children = (
+				B30000010000000000000001 /* ShareViewController.swift */,
+				B30000020000000000000001 /* Info.plist */,
+				B30000030000000000000001 /* QuickViewMarkdownShare.entitlements */,
+			);
+			path = ShareExtension;
+			sourceTree = "<group>";
+		};
 		G30000010000000000000001 /* Shared */ = {
 			isa = PBXGroup;
 			children = (
@@ -118,6 +151,7 @@
 			children = (
 				B10000090000000000000001 /* QuickViewMarkdown.app */,
 				B10000100000000000000001 /* QuickViewMarkdownExtension.appex */,
+				B30000040000000000000001 /* QuickViewMarkdownShare.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -138,6 +172,7 @@
 			);
 			dependencies = (
 				T10000010000000000000001 /* PBXTargetDependency */,
+				T20000010000000000000001 /* PBXTargetDependency */,
 			);
 			name = QuickViewMarkdown;
 			productName = QuickViewMarkdown;
@@ -159,6 +194,23 @@
 			name = QuickViewMarkdownExtension;
 			productName = QuickViewMarkdownExtension;
 			productReference = B10000100000000000000001 /* QuickViewMarkdownExtension.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		E30000010000000000000001 /* QuickViewMarkdownShare */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = L30000010000000000000001 /* Build configuration list for PBXNativeTarget "QuickViewMarkdownShare" */;
+			buildPhases = (
+				S30000010000000000000001 /* Sources */,
+				F30000010000000000000001 /* Frameworks */,
+				R30000010000000000000001 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = QuickViewMarkdownShare;
+			productName = QuickViewMarkdownShare;
+			productReference = B30000040000000000000001 /* QuickViewMarkdownShare.appex */;
 			productType = "com.apple.product-type.app-extension";
 		};
 /* End PBXNativeTarget section */
@@ -194,6 +246,7 @@
 			targets = (
 				E10000010000000000000001 /* QuickViewMarkdown */,
 				E20000010000000000000001 /* QuickViewMarkdownExtension */,
+				E30000010000000000000001 /* QuickViewMarkdownShare */,
 			);
 		};
 /* End PBXProject section */
@@ -212,6 +265,13 @@
 			buildActionMask = 2147483647;
 			files = (
 				A20000030000000000000001 /* SharedWebResources in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		R30000010000000000000001 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -237,6 +297,15 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		S30000010000000000000001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A30000010000000000000001 /* ShareViewController.swift in Sources */,
+				A30000020000000000000001 /* HTMLTemplate.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -244,6 +313,11 @@
 			isa = PBXTargetDependency;
 			target = E20000010000000000000001 /* QuickViewMarkdownExtension */;
 			targetProxy = C10000010000000000000001 /* PBXContainerItemProxy */;
+		};
+		T20000010000000000000001 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = E30000010000000000000001 /* QuickViewMarkdownShare */;
+			targetProxy = C10000020000000000000001 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -347,6 +421,38 @@
 			};
 			name = Release;
 		};
+		K30000010000000000000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = ShareExtension/QuickViewMarkdownShare.entitlements;
+				INFOPLIST_FILE = ShareExtension/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.maximekuil.QuickViewMarkdown.Share;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+			};
+			name = Debug;
+		};
+		K30000020000000000000001 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = ShareExtension/QuickViewMarkdownShare.entitlements;
+				INFOPLIST_FILE = ShareExtension/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.maximekuil.QuickViewMarkdown.Share;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -373,6 +479,15 @@
 			buildConfigurations = (
 				K20000010000000000000001 /* Debug */,
 				K20000020000000000000001 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		L30000010000000000000001 /* Build configuration list for PBXNativeTarget "QuickViewMarkdownShare" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				K30000010000000000000001 /* Debug */,
+				K30000020000000000000001 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

@@ -15,6 +15,7 @@
 - `App/` : Application macOS compagnon (`QuickViewMarkdown.app`) utilisant `WKWebView` ([MarkdownWebView.swift](App/MarkdownWebView.swift)).
 - `Extension/` : Extension Quick Look (`QuickViewMarkdownExtension.appex`) en mode `QLPreviewProvider` (`QLIsDataBasedPreview = true`) exécutant `core-renderer.bundle.js` via `JavaScriptCore` ([PreviewViewController.swift](Extension/PreviewViewController.swift)).
   - **Important** : `WKWebView` est bloqué par la sandbox `quicklook-preview` sur macOS ; ne pas repasser l'extension en `QLIsDataBasedPreview = false` avec `WKWebView`.
+- `ShareExtension/` : Extension de partage (`QuickViewMarkdownShare.appex`, `com.apple.share-services`) permettant de copier le contenu Markdown brut original depuis le bouton Partager de Quick Look ([ShareViewController.swift](ShareExtension/ShareViewController.swift)).
 - `Shared/` : Code Swift partagé ([HTMLTemplate.swift](Shared/HTMLTemplate.swift)).
 - `WebAssets/` : Sources JS/CSS (`src/renderer.js`, `src/core-renderer.js`, `src/styles.css`) et script de build `build.mjs` (`esbuild`).
 - `SharedWebResources/` : Ressources web compilées embarquées dans les deux cibles Xcode.
@@ -26,23 +27,17 @@
 
 **C'est l'agent (et non l'utilisateur) qui gère intégralement le versioning, la compilation, l'installation locale et la publication GitHub.**
 
+> **RÈGLE CRITIQUE :** Ne JAMAIS incrémenter la version (`bump-version.sh`), ni créer de tag, ni faire de `git push`, ni publier de release GitHub (`gh release create`) tant que l'utilisateur n'a pas testé et validé la modification localement !
+
 À chaque modification du code :
+
+### Phase 1 — Développement & Test local (avant validation utilisateur)
 
 1. **Assets Web (si `WebAssets/` modifié)** :
    ```bash
    node WebAssets/build.mjs
    ```
-2. **Changelog** :
-   - Ajouter une section `## [X.Y.Z] - YYYY-MM-DD` en haut de `CHANGELOG.md` décrivant les changements.
-3. **Commit des changements fonctionnels** :
-   - Commiter les modifications sur `main`.
-4. **Incrémentation de version & Tag** :
-   - Choisir `patch` (correctif), `minor` (nouvelle fonctionnalité) ou `major` (changement majeur) et exécuter :
-     ```bash
-     ./scripts/bump-version.sh <patch|minor|major>
-     ```
-   - Ce script met à jour `VERSION`, `App/Info.plist`, `Extension/Info.plist` et `QuickViewMarkdown.xcodeproj/project.pbxproj`, puis crée le commit `chore(release): vX.Y.Z` et le tag `vX.Y.Z`.
-5. **Compilation & Installation locale sur le Mac** :
+2. **Compilation & Installation locale sur le Mac** :
    ```bash
    DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer xcodebuild \
      -project QuickViewMarkdown.xcodeproj \
@@ -54,10 +49,28 @@
    cp -R build/Build/Products/Release/QuickViewMarkdown.app /Applications/QuickViewMarkdown.app
    /System/Library/Frameworks/CoreServices.framework/Versions/Current/Frameworks/LaunchServices.framework/Versions/Current/Support/lsregister -f -R -trusted /Applications/QuickViewMarkdown.app
    pluginkit -a /Applications/QuickViewMarkdown.app/Contents/PlugIns/QuickViewMarkdownExtension.appex
+   pluginkit -a /Applications/QuickViewMarkdown.app/Contents/PlugIns/QuickViewMarkdownShare.appex
    pluginkit -e use -i com.maximekuil.QuickViewMarkdown.Extension
+   pluginkit -e use -i com.maximekuil.QuickViewMarkdown.Share
    qlmanage -r && qlmanage -r cache
    ```
-6. **Publication GitHub (dépôt privé `maxwarch/quickViewMarkdown`)** :
+3. **Attendre la validation de l'utilisateur** avant de passer à la Phase 2.
+
+### Phase 2 — Versioning & Release GitHub (uniquement après validation utilisateur)
+
+1. **Changelog** :
+   - Ajouter une section `## [X.Y.Z] - YYYY-MM-DD` en haut de `CHANGELOG.md` décrivant les changements.
+2. **Commit des changements fonctionnels** :
+   - Commiter les modifications sur `main`.
+3. **Incrémentation de version & Tag** :
+   - Choisir `patch` (correctif), `minor` (nouvelle fonctionnalité) ou `major` (changement majeur) et exécuter :
+     ```bash
+     ./scripts/bump-version.sh <patch|minor|major>
+     ```
+   - Ce script met à jour `VERSION`, `App/Info.plist`, `Extension/Info.plist` et `QuickViewMarkdown.xcodeproj/project.pbxproj`, puis crée le commit `chore(release): vX.Y.Z` et le tag `vX.Y.Z`.
+4. **Recompilation finale (avec le nouveau numéro de version) & Installation locale** :
+   - Relancer la compilation et l'installation de la Phase 1 pour que `/Applications/QuickViewMarkdown.app` embarque le bon `CFBundleShortVersionString`.
+5. **Publication GitHub (dépôt public `maxwarch/quickViewMarkdown`)** :
    ```bash
    git push origin main --tags
    gh release create "v$(cat VERSION)" --title "v$(cat VERSION)" --notes-file CHANGELOG.md

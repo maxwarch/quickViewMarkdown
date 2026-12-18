@@ -3,6 +3,15 @@
 Toutes les modifications notables de **QuickViewMarkdown** sont documentées dans ce fichier.
 Ce projet suit le format [Semantic Versioning](https://semver.org/).
 
+## [1.2.0] - 2026-12-18
+
+### Ajouté
+- Extension de partage macOS (`QuickViewMarkdownShare.appex` / **Copier le Markdown**) accessible directement depuis le bouton **Partager** de Quick Look pour copier le contenu Markdown brut original dans le presse-papiers.
+
+### Corrigé
+- Retrait du bouton HTML inopérant dans Quick Look (bloqué par `QuickLookUIService`).
+- Désactivation de la sandbox sur l'application hôte `QuickViewMarkdown.app` et copie via `osascript` pour que le bouton **Copier le fichier** de l'application compagnon fonctionne sur n'importe quel dossier.
+
 ## [1.1.0] - 2026-12-18
 
 ### Ajouté

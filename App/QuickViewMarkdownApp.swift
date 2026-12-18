@@ -1,8 +1,49 @@
 import SwiftUI
 import UniformTypeIdentifiers
 
+enum PasteboardHelper {
+    static func copyFile(at fileURL: URL) {
+        let process = Process()
+        process.executableURL = URL(fileURLWithPath: "/usr/bin/osascript")
+        process.arguments = [
+            "-e", "on run argv",
+            "-e", "set the clipboard to POSIX file (item 1 of argv)",
+            "-e", "end run",
+            fileURL.path,
+        ]
+        do {
+            try process.run()
+            process.waitUntilExit()
+        } catch {
+            NSLog("QuickViewMarkdown osascript copy failed: %@", error.localizedDescription)
+        }
+    }
+}
+
+final class AppDelegate: NSObject, NSApplicationDelegate {
+    var onOpenFile: ((URL) -> Void)?
+
+    func application(_ application: NSApplication, open urls: [URL]) {
+        for url in urls {
+            if url.scheme == "quickviewmarkdown", url.host == "copy-file" {
+                let components = URLComponents(url: url, resolvingAgainstBaseURL: false)
+                if let path = components?.queryItems?.first(where: { $0.name == "path" })?.value {
+                    let fileURL = URL(fileURLWithPath: path)
+                    PasteboardHelper.copyFile(at: fileURL)
+                    DispatchQueue.main.async {
+                        NSApp.hide(nil)
+                    }
+                }
+            } else {
+                onOpenFile?(url)
+            }
+        }
+    }
+}
+
 @main
 struct QuickViewMarkdownApp: App {
+    @NSApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
     @State private var markdownText: String = Self.sampleMarkdown
     @State private var currentFileName: String = "Exemple complet.md"
     @State private var currentFileURL: URL?
@@ -51,8 +92,10 @@ struct QuickViewMarkdownApp: App {
                 MarkdownWebView(markdown: markdownText)
             }
             .frame(minWidth: 780, minHeight: 580)
-            .onOpenURL { url in
-                handleIncomingURL(url)
+            .onAppear {
+                appDelegate.onOpenFile = { url in
+                    loadFile(url)
+                }
             }
         }
         .commands {
@@ -94,9 +137,7 @@ struct QuickViewMarkdownApp: App {
     }
 
     private func copyFileToPasteboard(_ fileURL: URL) {
-        let pasteboard = NSPasteboard.general
-        pasteboard.clearContents()
-        pasteboard.writeObjects([fileURL as NSURL])
+        PasteboardHelper.copyFile(at: fileURL)
     }
 
     private func loadFile(_ url: URL) {
