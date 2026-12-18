@@ -73,7 +73,7 @@ struct QuickViewMarkdownApp: App {
                                     .foregroundStyle(.green)
                             }
                         }
-                        Text("Éditeur visuel Markdown — Quick Look actif dans le Finder (touche Espace).")
+                        Text("Quick Markdown Editor — Quick Look actif dans le Finder (touche Espace).")
                             .font(.caption)
                             .foregroundStyle(.secondary)
                     }

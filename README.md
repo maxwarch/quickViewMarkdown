@@ -1,10 +1,18 @@
-# QuickViewMarkdown
+# Quick Markdown Editor (avec Quick Look macOS)
 
-Extension **Quick Look** (`Coup d'œil`) et application compagnon pour **macOS**, permettant de prévisualiser des fichiers Markdown directement dans le Finder (touche `Espace`) avec un rendu riche, moderne et **100 % hors-ligne**.
+**Quick Markdown Editor** est un **éditeur visuel Markdown (WYSIWYG)** natif pour **macOS**, livré avec son extension **Quick Look** (`Coup d'œil` dans le Finder avec la touche `Espace`) et son extension de partage pour copier le Markdown brut original — le tout **100 % hors-ligne**.
 
 ---
 
 ## Fonctionnalités
+
+### Éditeur visuel (`Quick Markdown Editor.app`)
+- **Édition WYSIWYG générant du vrai Markdown** (basé sur TipTap / ProseMirror) : éditez directement en version rendue tout en sauvegardant un fichier `.md` standard.
+- **Barre de style complète** : Annuler/Rétablir, titres `H1..H6`, gras, italique, barré, surlignage, code inline, indice/exposant, listes à puces, numérotées et tâches cochables, citations, callouts, blocs de code, séparateur, liens, diagrammes Mermaid, formules LaTeX, et tableaux éditables avec barre contextuelle (`+ Ligne`, `+ Colonne`, etc.).
+- **3 modes synchronisés** : `Visuel` (WYSIWYG), `Aperçu` (rendu complet Mermaid SVG + KaTeX + Callouts) et `Markdown` brut.
+- **Gestion de fichiers** : Nouveau (`⌘N`), Ouvrir (`⌘O`), Enregistrer (`⌘S`), Enregistrer sous (`⇧⌘S`), copie du fichier pour le Finder, et conservation du frontmatter YAML.
+
+### Extension Quick Look & Rendu Markdown (`Coup d'œil` Finder)
 
 - **CommonMark & GitHub Flavored Markdown (GFM)** : titres avec ancres, tableaux, listes de tâches (`- [x]`), texte barré (`~~`), liens automatiques, typographie.
 - **Diagrammes Mermaid** (`mermaid.js`) : organigrammes (`flowchart`), diagrammes de séquence, Gantt, classes, états, ER, mindmap, etc. *(rendu SVG complet dans l'application compagnon ; bloc source formaté dans Quick Look)*.
@@ -55,11 +63,11 @@ DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer xcodebuild \
   build
 
 # 4. Installer dans /Applications et activer les extensions
-rm -rf /Applications/QuickViewMarkdown.app
-cp -R build/Build/Products/Release/QuickViewMarkdown.app /Applications/QuickViewMarkdown.app
-/System/Library/Frameworks/CoreServices.framework/Versions/Current/Frameworks/LaunchServices.framework/Versions/Current/Support/lsregister -f -R -trusted /Applications/QuickViewMarkdown.app
-pluginkit -a /Applications/QuickViewMarkdown.app/Contents/PlugIns/QuickViewMarkdownExtension.appex
-pluginkit -a /Applications/QuickViewMarkdown.app/Contents/PlugIns/QuickViewMarkdownShare.appex
+rm -rf "/Applications/Quick Markdown Editor.app"
+cp -R "build/Build/Products/Release/Quick Markdown Editor.app" "/Applications/Quick Markdown Editor.app"
+/System/Library/Frameworks/CoreServices.framework/Versions/Current/Frameworks/LaunchServices.framework/Versions/Current/Support/lsregister -f -R -trusted "/Applications/Quick Markdown Editor.app"
+pluginkit -a "/Applications/Quick Markdown Editor.app/Contents/PlugIns/QuickViewMarkdownExtension.appex"
+pluginkit -a "/Applications/Quick Markdown Editor.app/Contents/PlugIns/QuickViewMarkdownShare.appex"
 pluginkit -e use -i com.maximekuil.QuickViewMarkdown.Extension
 pluginkit -e use -i com.maximekuil.QuickViewMarkdown.Share
 qlmanage -r && qlmanage -r cache

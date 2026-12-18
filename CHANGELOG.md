@@ -3,6 +3,12 @@
 Toutes les modifications notables de **QuickViewMarkdown** sont documentées dans ce fichier.
 Ce projet suit le format [Semantic Versioning](https://semver.org/).
 
+## [1.3.1] - 2026-12-18
+
+### Modifié
+- Renommage de l'application compagnon en **Quick Markdown Editor** (`Quick Markdown Editor.app`) tout en conservant les extensions Quick Look et Partager.
+- Mise à jour de `README.md`, `AGENTS.md` et de la description GitHub pour mettre en avant l'éditeur visuel Markdown et son extension Quick Look.
+
 ## [1.3.0] - 2026-12-18
 
 ### Ajouté

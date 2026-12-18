@@ -5,7 +5,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>
-	<string>QuickView Markdown</string>
+	<string>Quick Markdown Editor</string>
 	<key>CFBundleDocumentTypes</key>
 	<array>
 		<dict>

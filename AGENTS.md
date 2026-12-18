@@ -12,7 +12,7 @@
 
 ## Architecture du dépôt
 
-- `App/` : Application macOS compagnon (`QuickViewMarkdown.app`) utilisant `WKWebView` ([MarkdownWebView.swift](App/MarkdownWebView.swift)).
+- `App/` : Application macOS compagnon (`Quick Markdown Editor.app`) utilisant `WKWebView` et l'éditeur WYSIWYG TipTap ([MarkdownWebView.swift](App/MarkdownWebView.swift)).
 - `Extension/` : Extension Quick Look (`QuickViewMarkdownExtension.appex`) en mode `QLPreviewProvider` (`QLIsDataBasedPreview = true`) exécutant `core-renderer.bundle.js` via `JavaScriptCore` ([PreviewViewController.swift](Extension/PreviewViewController.swift)).
   - **Important** : `WKWebView` est bloqué par la sandbox `quicklook-preview` sur macOS ; ne pas repasser l'extension en `QLIsDataBasedPreview = false` avec `WKWebView`.
 - `ShareExtension/` : Extension de partage (`QuickViewMarkdownShare.appex`, `com.apple.share-services`) permettant de copier le contenu Markdown brut original depuis le bouton Partager de Quick Look ([ShareViewController.swift](ShareExtension/ShareViewController.swift)).
@@ -45,11 +45,11 @@
      -configuration Release \
      -derivedDataPath build \
      build
-   rm -rf /Applications/QuickViewMarkdown.app
-   cp -R build/Build/Products/Release/QuickViewMarkdown.app /Applications/QuickViewMarkdown.app
-   /System/Library/Frameworks/CoreServices.framework/Versions/Current/Frameworks/LaunchServices.framework/Versions/Current/Support/lsregister -f -R -trusted /Applications/QuickViewMarkdown.app
-   pluginkit -a /Applications/QuickViewMarkdown.app/Contents/PlugIns/QuickViewMarkdownExtension.appex
-   pluginkit -a /Applications/QuickViewMarkdown.app/Contents/PlugIns/QuickViewMarkdownShare.appex
+   rm -rf "/Applications/QuickViewMarkdown.app" "/Applications/Quick Markdown Editor.app"
+   cp -R "build/Build/Products/Release/Quick Markdown Editor.app" "/Applications/Quick Markdown Editor.app"
+   /System/Library/Frameworks/CoreServices.framework/Versions/Current/Frameworks/LaunchServices.framework/Versions/Current/Support/lsregister -f -R -trusted "/Applications/Quick Markdown Editor.app"
+   pluginkit -a "/Applications/Quick Markdown Editor.app/Contents/PlugIns/QuickViewMarkdownExtension.appex"
+   pluginkit -a "/Applications/Quick Markdown Editor.app/Contents/PlugIns/QuickViewMarkdownShare.appex"
    pluginkit -e use -i com.maximekuil.QuickViewMarkdown.Extension
    pluginkit -e use -i com.maximekuil.QuickViewMarkdown.Share
    qlmanage -r && qlmanage -r cache
