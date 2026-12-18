@@ -5,6 +5,8 @@ import UniformTypeIdentifiers
 struct QuickViewMarkdownApp: App {
     @State private var markdownText: String = Self.sampleMarkdown
     @State private var currentFileName: String = "Exemple complet.md"
+    @State private var currentFileURL: URL?
+    @State private var copiedFeedback: Bool = false
 
     var body: some Scene {
         WindowGroup {
@@ -21,7 +23,17 @@ struct QuickViewMarkdownApp: App {
                             .foregroundStyle(.secondary)
                     }
                     Spacer()
+                    if let fileURL = currentFileURL {
+                        Button(copiedFeedback ? "Copié ✓" : "Copier le fichier") {
+                            copyFileToPasteboard(fileURL)
+                            copiedFeedback = true
+                            DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) {
+                                copiedFeedback = false
+                            }
+                        }
+                    }
                     Button("Exemple") {
+                        currentFileURL = nil
                         currentFileName = "Exemple complet.md"
                         markdownText = Self.sampleMarkdown
                     }
@@ -40,7 +52,7 @@ struct QuickViewMarkdownApp: App {
             }
             .frame(minWidth: 780, minHeight: 580)
             .onOpenURL { url in
-                loadFile(url)
+                handleIncomingURL(url)
             }
         }
         .commands {
@@ -68,12 +80,32 @@ struct QuickViewMarkdownApp: App {
         }
     }
 
+    private func handleIncomingURL(_ url: URL) {
+        if url.scheme == "quickviewmarkdown", url.host == "copy-file" {
+            let components = URLComponents(url: url, resolvingAgainstBaseURL: false)
+            if let path = components?.queryItems?.first(where: { $0.name == "path" })?.value {
+                let fileURL = URL(fileURLWithPath: path)
+                copyFileToPasteboard(fileURL)
+                NSApp.hide(nil)
+            }
+            return
+        }
+        loadFile(url)
+    }
+
+    private func copyFileToPasteboard(_ fileURL: URL) {
+        let pasteboard = NSPasteboard.general
+        pasteboard.clearContents()
+        pasteboard.writeObjects([fileURL as NSURL])
+    }
+
     private func loadFile(_ url: URL) {
         let accessed = url.startAccessingSecurityScopedResource()
         defer {
             if accessed { url.stopAccessingSecurityScopedResource() }
         }
         if let content = try? HTMLTemplate.readMarkdownFile(at: url) {
+            currentFileURL = url
             currentFileName = url.lastPathComponent
             markdownText = content
         }

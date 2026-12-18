@@ -447,3 +447,33 @@ details.callout > summary.callout-title {
   background: var(--surface-hover);
   color: var(--accent);
 }
+
+/* Quick Look Copy File Button */
+.ql-copy-file-btn {
+  position: fixed;
+  top: 12px;
+  right: 16px;
+  z-index: 110;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  background: var(--surface);
+  color: var(--fg) !important;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 500;
+  text-decoration: none !important;
+  box-shadow: var(--shadow);
+  opacity: 0.92;
+  transition: background 0.15s, opacity 0.15s, transform 0.1s;
+}
+.ql-copy-file-btn:hover {
+  background: var(--surface-hover);
+  opacity: 1;
+}
+.ql-copy-file-btn:active {
+  transform: scale(0.97);
+}
+

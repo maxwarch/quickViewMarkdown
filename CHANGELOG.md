@@ -3,6 +3,13 @@
 Toutes les modifications notables de **QuickViewMarkdown** sont documentées dans ce fichier.
 Ce projet suit le format [Semantic Versioning](https://semver.org/).
 
+## [1.1.0] - 2026-12-18
+
+### Ajouté
+- Bouton flottant **Copier le fichier** en haut à droite de l'aperçu Quick Look permettant de copier le fichier `.md` dans le presse-papiers macOS (`NSURL`) pour le coller directement dans le Finder (`⌘V`).
+- Schéma d'URL `quickviewmarkdown://copy-file?path=...` géré par `QuickViewMarkdown.app` sans voler le focus au Finder (`NSApp.hide(nil)`).
+- Bouton **Copier le fichier** dans la barre d'outils de l'application compagnon lorsqu'un fichier est ouvert.
+
 ## [1.0.0] - 2026-12-18
 
 ### Ajouté
