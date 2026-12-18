@@ -253,6 +253,8 @@ async function renderMermaidDiagrams(container) {
       rendered.innerHTML = svg;
       el.replaceWith(rendered);
     } catch (err) {
+      document.getElementById(`d${id}`)?.remove();
+      document.getElementById(id)?.remove();
       const errBox = document.createElement('div');
       errBox.className = 'mermaid-error';
       errBox.innerHTML = `<div class="mermaid-error-title">Erreur Mermaid</div><pre class="mermaid-error-msg">${escapeHtml(err?.message || String(err))}</pre><pre class="mermaid-error-src">${escapeHtml(src)}</pre>`;

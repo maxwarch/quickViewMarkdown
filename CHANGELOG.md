@@ -3,6 +3,19 @@
 Toutes les modifications notables de **QuickViewMarkdown** sont documentées dans ce fichier.
 Ce projet suit le format [Semantic Versioning](https://semver.org/).
 
+## [1.3.0] - 2026-12-18
+
+### Ajouté
+- **Éditeur visuel WYSIWYG** dans `QuickViewMarkdown.app` basé sur TipTap / ProseMirror générant du Markdown en temps réel.
+- **Barre de style complète** : Annuler/Rétablir, titres `H1..H6`, gras, italique, barré, surlignage, code inline, indice/exposant, listes (puces, numérotée, tâches), citations, callouts, blocs de code, séparateur, liens, diagrammes Mermaid, formules LaTeX, et tableaux éditables avec barre contextuelle.
+- **3 modes synchronisés** : `Visuel`, `Aperçu` (rendu complet Mermaid SVG + KaTeX + Callouts) et `Markdown` brut.
+- **Gestion de fichiers** : Nouveau (`⌘N`), Ouvrir (`⌘O`), Enregistrer (`⌘S`), Enregistrer sous (`⇧⌘S`), et indicateur `• Modifié`.
+- **Icône d'application macOS** (`AppIcon`) moderne avec document `M↓` et loupe Quick Look.
+
+### Corrigé
+- Masquage strict des panneaux `[hidden]` en mode `Aperçu` et `Visuel` dans `editor.css`.
+- Nettoyage des éléments SVG temporaires générés par Mermaid v11 en cas d'erreur de syntaxe.
+
 ## [1.2.0] - 2026-12-18
 
 ### Ajouté

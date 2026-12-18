@@ -1,0 +1,258 @@
+[hidden] {
+  display: none !important;
+}
+
+.editor-shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.editor-toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 8px 14px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.toolbar-groups {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.toolbar-groups.is-disabled {
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+.tb-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding-right: 6px;
+  border-right: 1px solid var(--border-subtle);
+}
+.tb-group:last-child {
+  border-right: none;
+}
+
+.tb-btn {
+  appearance: none;
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--fg);
+  border-radius: 6px;
+  padding: 4px 7px;
+  font-size: 12px;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: background 0.12s, border-color 0.12s;
+}
+.tb-btn:hover {
+  background: var(--surface-hover);
+  border-color: var(--border);
+}
+.tb-btn.is-active {
+  background: var(--accent);
+  color: #ffffff;
+}
+.tb-btn.is-active mark {
+  background: transparent;
+  color: #ffffff;
+}
+.tb-btn.tb-danger {
+  color: var(--callout-caution);
+}
+.tb-mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.tb-select {
+  appearance: none;
+  background: var(--bg);
+  color: var(--fg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 4px 8px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.tb-mode-switch {
+  display: inline-flex;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 2px;
+  gap: 2px;
+}
+
+.tb-mode-btn {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: var(--fg-muted);
+  border-radius: 6px;
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.tb-mode-btn.is-active {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+.table-context-bar {
+  position: sticky;
+  top: 49px;
+  z-index: 190;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 14px;
+  background: var(--surface-hover);
+  border-bottom: 1px solid var(--border);
+  font-size: 12px;
+  color: var(--fg-muted);
+}
+
+#visual-editor-pane {
+  flex: 1;
+}
+
+.tiptap-surface {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 28px 36px 80px;
+}
+
+.tiptap-surface .ProseMirror {
+  outline: none;
+  min-height: 60vh;
+}
+
+.tiptap-surface .ProseMirror p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  float: left;
+  color: var(--fg-muted);
+  pointer-events: none;
+  height: 0;
+}
+
+.tiptap-surface .ProseMirror h1,
+.tiptap-surface .ProseMirror h2,
+.tiptap-surface .ProseMirror h3,
+.tiptap-surface .ProseMirror h4,
+.tiptap-surface .ProseMirror h5,
+.tiptap-surface .ProseMirror h6 {
+  margin-top: 1.3em;
+  margin-bottom: 0.5em;
+  font-weight: 600;
+  line-height: 1.25;
+}
+.tiptap-surface .ProseMirror h1 { font-size: 2em; padding-bottom: 0.25em; border-bottom: 1px solid var(--border-subtle); }
+.tiptap-surface .ProseMirror h2 { font-size: 1.5em; padding-bottom: 0.2em; border-bottom: 1px solid var(--border-subtle); }
+.tiptap-surface .ProseMirror h3 { font-size: 1.25em; }
+
+.tiptap-surface .ProseMirror blockquote {
+  margin: 1em 0;
+  padding: 0.3em 1em;
+  border-left: 4px solid var(--accent);
+  background: var(--surface);
+  border-radius: 0 8px 8px 0;
+  color: var(--fg-muted);
+}
+
+.tiptap-surface .ProseMirror pre {
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px 14px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 13px;
+  overflow-x: auto;
+}
+
+.tiptap-surface .ProseMirror code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.88em;
+  background: var(--surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 5px;
+  padding: 0.12em 0.35em;
+}
+.tiptap-surface .ProseMirror pre code {
+  background: transparent;
+  border: none;
+  padding: 0;
+}
+
+.tiptap-surface .ProseMirror mark {
+  background: var(--mark-bg);
+  color: inherit;
+  padding: 0.1em 0.25em;
+  border-radius: 4px;
+}
+
+.tiptap-surface .ProseMirror table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 1em 0;
+}
+.tiptap-surface .ProseMirror th,
+.tiptap-surface .ProseMirror td {
+  border: 1px solid var(--border);
+  padding: 7px 11px;
+  min-width: 70px;
+  vertical-align: top;
+}
+.tiptap-surface .ProseMirror th {
+  background: var(--surface);
+  font-weight: 600;
+}
+
+.tiptap-surface .ProseMirror ul[data-type="taskList"] {
+  list-style: none;
+  padding-left: 0.3em;
+}
+.tiptap-surface .ProseMirror ul[data-type="taskList"] li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+.tiptap-surface .ProseMirror ul[data-type="taskList"] li > label {
+  margin-top: 2px;
+}
+
+#source-editor-pane {
+  flex: 1;
+  display: flex;
+  padding: 16px 24px 32px;
+}
+
+#raw-markdown-editor {
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+  min-height: 75vh;
+  resize: none;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--fg);
+  padding: 18px 20px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 13.5px;
+  line-height: 1.6;
+  outline: none;
+}

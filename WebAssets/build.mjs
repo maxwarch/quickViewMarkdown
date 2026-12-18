@@ -27,9 +27,23 @@ await build({
   outfile: path.join(outDir, 'core-renderer.bundle.js'),
 });
 
+await build({
+  entryPoints: [path.join(root, 'src', 'editor.js')],
+  bundle: true,
+  minify: true,
+  format: 'iife',
+  target: ['safari17'],
+  outfile: path.join(outDir, 'editor.bundle.js'),
+});
+
 fs.copyFileSync(
   path.join(root, 'src', 'styles.css'),
   path.join(outDir, 'styles.css')
+);
+
+fs.copyFileSync(
+  path.join(root, 'src', 'editor.css'),
+  path.join(outDir, 'editor.css')
 );
 
 fs.copyFileSync(
