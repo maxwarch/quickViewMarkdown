@@ -1,0 +1,150 @@
+import SwiftUI
+import UniformTypeIdentifiers
+
+@main
+struct QuickViewMarkdownApp: App {
+    @State private var markdownText: String = Self.sampleMarkdown
+    @State private var currentFileName: String = "Exemple complet.md"
+
+    var body: some Scene {
+        WindowGroup {
+            VStack(spacing: 0) {
+                HStack(spacing: 12) {
+                    Image(systemName: "doc.richtext")
+                        .font(.title3)
+                        .foregroundStyle(.blue)
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(currentFileName)
+                            .font(.headline)
+                        Text("Coup d'œil (Quick Look) : sélectionnez un fichier .md dans le Finder et appuyez sur Espace.")
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                    }
+                    Spacer()
+                    Button("Exemple") {
+                        currentFileName = "Exemple complet.md"
+                        markdownText = Self.sampleMarkdown
+                    }
+                    Button("Ouvrir un fichier…") {
+                        openFile()
+                    }
+                    .buttonStyle(.borderedProminent)
+                }
+                .padding(.horizontal, 16)
+                .padding(.vertical, 10)
+                .background(.bar)
+
+                Divider()
+
+                MarkdownWebView(markdown: markdownText)
+            }
+            .frame(minWidth: 780, minHeight: 580)
+            .onOpenURL { url in
+                loadFile(url)
+            }
+        }
+        .commands {
+            CommandGroup(replacing: .newItem) {
+                Button("Ouvrir un fichier Markdown…") {
+                    openFile()
+                }
+                .keyboardShortcut("o", modifiers: .command)
+            }
+        }
+    }
+
+    private func openFile() {
+        let panel = NSOpenPanel()
+        panel.canChooseFiles = true
+        panel.canChooseDirectories = false
+        panel.allowsMultipleSelection = false
+        panel.allowedContentTypes = [
+            UTType(filenameExtension: "md") ?? .plainText,
+            UTType(filenameExtension: "markdown") ?? .plainText,
+            .plainText,
+        ]
+        if panel.runModal() == .OK, let url = panel.url {
+            loadFile(url)
+        }
+    }
+
+    private func loadFile(_ url: URL) {
+        let accessed = url.startAccessingSecurityScopedResource()
+        defer {
+            if accessed { url.stopAccessingSecurityScopedResource() }
+        }
+        if let content = try? HTMLTemplate.readMarkdownFile(at: url) {
+            currentFileName = url.lastPathComponent
+            markdownText = content
+        }
+    }
+
+    static let sampleMarkdown = """
+    ---
+    title: QuickView Markdown
+    author: Maxime
+    tags: [markdown, mermaid, katex, quicklook]
+    version: 1.0
+    ---
+
+    # QuickView Markdown pour macOS :sparkles:
+
+    Ce module **Quick Look** prend en charge l'ensemble des fonctionnalités Markdown modernes, directement hors-ligne dans le Finder.
+
+    [[toc]]
+
+    > [!TIP] Astuce Quick Look
+    > Sélectionnez n'importe quel fichier `.md` dans le Finder et appuyez sur <kbd>Espace</kbd> pour l'afficher instantanément.
+
+    > [!NOTE]+ Détails techniques (dépliable)
+    > - Moteur **markdown-it** + **GFM** (tables, task lists, strikethrough, autolinks)
+    > - Diagrammes **Mermaid** (Flowchart, Sequence, Gantt, Class, State, ER, Mindmap…)
+    > - Formules mathématiques **KaTeX** (`$...$` et `$$...$$`)
+    > - Coloration syntaxique **Highlight.js** (~190 langages)
+
+    ## Diagrammes Mermaid
+
+    ```mermaid
+    flowchart LR
+        A[Fichier .md dans Finder] -->|Espace| B(Quick Look Extension)
+        B --> C{Parseur Markdown}
+        C -->|Texte & Tables| D[HTML + CSS]
+        C -->|Blocs mermaid| E[Rendu SVG Mermaid]
+        C -->|Formules LaTeX| F[Rendu KaTeX]
+        D & E & F --> G[Aperçu natif Clair/Sombre]
+    ```
+
+    ## Formules Mathématiques (KaTeX)
+
+    En ligne : $E = mc^2$ et $\\sum_{i=1}^{n} i = \\frac{n(n+1)}{2}$.
+
+    En bloc :
+
+    $$
+    \\int_{-\\infty}^{\\infty} e^{-x^2}\\,dx = \\sqrt{\\pi}
+    $$
+
+    ## Tableaux, Listes de tâches & Code
+
+    | Fonctionnalité | Syntaxe | Support |
+    | :--- | :---: | ---: |
+    | Surlignage | `==texte==` | ==Oui== |
+    | Exposant / Indice | `H~2~O` / `x^2^` | H~2~O / x^2^ |
+    | Barré | `~~obsolète~~` | ~~obsolète~~ |
+
+    - [x] Support CommonMark & GitHub Flavored Markdown
+    - [x] Diagrammes Mermaid & Maths KaTeX
+    - [x] Notes de bas de page[^1], listes de définitions et callouts
+
+    ```swift
+    func greet(_ name: String) -> String {
+        return "Bonjour, \\(name) !"
+    }
+    ```
+
+    Terme Markdown
+    : Définition claire associée au terme ci-dessus.
+
+    [^1]: Exemple de note de bas de page interactive.
+    """
+}
